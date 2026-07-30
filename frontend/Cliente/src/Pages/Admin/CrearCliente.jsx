@@ -30,7 +30,7 @@ export default function CrearCliente() {
     );
 
     try {
-      await Axios.post("http://localhost:3000/api/clientes", data, {
+      await Axios.post("http://localhost:3001/api/clientes", data, {
         withCredentials: true,
       });
       reset();
@@ -103,50 +103,35 @@ export default function CrearCliente() {
 
   return (
     <>
-      <style>{`
-        .liftable { transition: transform .15s ease, box-shadow .15s ease; }
-        .liftable:hover, .liftable:focus {
-          transform: translateY(-2px);
-          box-shadow: 0 .5rem 1rem rgba(0,0,0,.08);
-          outline: none;
-        }
-        .req-asterisk::after {
-          content: " *";
-          color: #dc3545;
-          font-weight: 600;
-        }
-      `}</style>
+      <NavBar />
 
-      <div className="min-vh-100 d-flex flex-column bg-light">
-        <NavBar />
+      <main className="container-fluid px-4 py-4 aparecer">
+        <nav className="migas" aria-label="Ruta">
+          <Link to="/MenuPrincipal">Inicio</Link>
+          <i className="bi bi-chevron-right" style={{ fontSize: ".65rem" }} aria-hidden="true" />
+          <Link to="/MenuCliente">Clientes</Link>
+          <i className="bi bi-chevron-right" style={{ fontSize: ".65rem" }} aria-hidden="true" />
+          <span>Crear</span>
+        </nav>
 
-        <main className="container flex-grow-1 py-4">
-          {/* Breadcrumb */}
-          <nav aria-label="breadcrumb" className="mb-3">
-            <ol className="breadcrumb mb-0">
-              <li className="breadcrumb-item">
-                <Link to="/MenuPrincipal">Menú principal</Link>
-              </li>
-              <li className="breadcrumb-item">
-                <Link to="/MenuCliente">Cliente</Link>
-              </li>
-              <li className="breadcrumb-item active" aria-current="page">
-                Crear
-              </li>
-            </ol>
-          </nav>
+        <div className="pagina-encabezado">
+          <div>
+            <h1>Nuevo cliente</h1>
+            <p className="subtitulo mb-0">
+              Completa los datos para registrarlo en el sistema.
+            </p>
+          </div>
+          <button
+            className="btn btn-outline-secondary"
+            onClick={() => navigate(-1)}
+          >
+            <i className="bi bi-arrow-left" aria-hidden="true" />
+            Volver
+          </button>
+        </div>
 
-          <div className="card shadow border-0 liftable">
+        <div className="card" style={{ maxWidth: 820 }}>
             <div className="card-body p-4">
-              <div className="d-flex align-items-center justify-content-between mb-3">
-                <h1 className="h4 mb-0">Crear Cliente</h1>
-                <button
-                  className="btn btn-outline-secondary"
-                  onClick={() => navigate(-1)}
-                >
-                  ← Volver
-                </button>
-              </div>
 
               {/* Mensajes globales */}
               {globalSuccess && (
@@ -247,45 +232,50 @@ export default function CrearCliente() {
                   ))}
                 </div>
 
-                <div className="d-flex justify-content-center gap-2 mt-4">
-                  <button
-                    type="button"
-                    className="btn btn-outline-secondary"
-                    onClick={() => reset()}
-                    disabled={isSubmitting}
-                  >
-                    Limpiar
-                  </button>
+                <div className="d-flex align-items-center justify-content-between gap-3 mt-4 pt-3"
+                     style={{ borderTop: "1px solid var(--borde)" }}>
+                  <p className="texto-tenue mb-0" style={{ fontSize: "var(--txt-xs)" }}>
+                    Los campos marcados con{" "}
+                    <span style={{ color: "var(--peligro-500)" }}>*</span> son obligatorios.
+                  </p>
 
-                  <button
-                    type="submit"
-                    className="btn btn-success px-4"
-                    disabled={isSubmitting}
-                  >
-                    {isSubmitting ? (
-                      <>
-                        <span
-                          className="spinner-border spinner-border-sm me-2"
-                          role="status"
-                          aria-hidden="true"
-                        ></span>
-                        Guardando…
-                      </>
-                    ) : (
-                      "Crear"
-                    )}
-                  </button>
+                  <div className="d-flex gap-2">
+                    <button
+                      type="button"
+                      className="btn btn-outline-secondary"
+                      onClick={() => reset()}
+                      disabled={isSubmitting}
+                    >
+                      Limpiar
+                    </button>
+
+                    <button
+                      type="submit"
+                      className="btn btn-primary px-4"
+                      disabled={isSubmitting}
+                    >
+                      {isSubmitting ? (
+                        <>
+                          <span
+                            className="spinner-border spinner-border-sm"
+                            role="status"
+                            aria-hidden="true"
+                          ></span>
+                          Guardando…
+                        </>
+                      ) : (
+                        <>
+                          <i className="bi bi-check-lg" aria-hidden="true" />
+                          Crear cliente
+                        </>
+                      )}
+                    </button>
+                  </div>
                 </div>
-
-                <p className="text-body-secondary text-center small mt-3">
-                  Los campos marcados con <span className="text-danger">*</span>{" "}
-                  son obligatorios.
-                </p>
               </form>
             </div>
           </div>
-        </main>
-      </div>
+      </main>
     </>
   );
 }

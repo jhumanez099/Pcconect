@@ -1,96 +1,199 @@
-/* General Styles */
-body {
-  margin: 0;
-  font-family: "Arial", sans-serif;
-  background: #f3f4f6;
+/* =====================================================================
+   PCCONECT · Pantalla de acceso
+   Dos paneles: presentacion de marca a la izquierda, formulario a la
+   derecha. En movil el panel de marca se oculta.
+   ===================================================================== */
+
+.acceso {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  background: var(--superficie);
 }
 
-.login-container {
+/* ---------------- Panel de marca ---------------- */
+.acceso-marca {
   position: relative;
-  border-radius: 25px;
   overflow: hidden;
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
-  width: 450px;
-  height: 550px;
-  background: linear-gradient(to bottom right, #0d6efd 60%, #ffffff 40%);
+  background:
+    radial-gradient(1100px 500px at 15% 10%, rgba(93, 139, 252, .35), transparent 60%),
+    linear-gradient(160deg, #16224a 0%, var(--panel) 55%, #0a1024 100%);
+  color: #fff;
+  padding: var(--e-7) var(--e-6);
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  padding: 30px;
+  justify-content: space-between;
 }
 
-.login-container::before {
+/* Retícula sutil de fondo */
+.acceso-marca::after {
   content: "";
   position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 200px;
-  background: #fff;
-  clip-path: polygon(0 100%, 100% 0, 100% 100%);
-  z-index: 0;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, .05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .05) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(circle at 30% 20%, #000 10%, transparent 75%);
+  pointer-events: none;
 }
 
-.login-container h3 {
-  font-weight: bold;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
-
-.login-container input {
-  background: rgba(248, 246, 246, 0.1);
-  color: #fff;
-  border: none;
-  padding: 12px;
-  margin-bottom: 10px;
-  border-radius: 5px;
-}
-
-.login-container button {
-  font-weight: bold;
-  border: none;
-  padding: 12px;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  background-color: #ffffff;
-  color: #000;
+.acceso-marca > * {
   position: relative;
-  z-index: 2;
-  opacity: 0.9;
-  border-radius: 5px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  z-index: 1;
 }
 
-.login-container .input-group .btn {
-  background: transparent;
-  border: none;
+.acceso-logo {
+  display: flex;
+  align-items: center;
+  gap: var(--e-3);
+}
+
+.acceso-logo .marca-icono {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--r);
+  background: linear-gradient(135deg, var(--marca-400), var(--marca-700));
+  display: grid;
+  place-items: center;
+  font-size: 1.25rem;
+  box-shadow: 0 6px 20px rgba(59, 102, 245, .5);
+}
+
+.acceso-logo .marca-texto {
+  font-weight: 700;
+  font-size: var(--txt-lg);
+  letter-spacing: .06em;
+}
+
+.acceso-titular h2 {
   color: #fff;
+  font-size: clamp(1.75rem, 1.2rem + 1.7vw, 2.6rem);
+  font-weight: 650;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  margin-bottom: var(--e-3);
 }
 
-.login-container .btn-danger {
-  background-color: #ff5a5f;
-  border-radius: 50%;
-  font-size: 24px;
-  width: 50px;
-  height: 50px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: absolute;
-  bottom: 15px;
-  right: 15px;
-  z-index: 2;
+.acceso-titular p {
+  color: #a9b6cd;
+  font-size: var(--txt-md);
+  line-height: 1.65;
+  max-width: 46ch;
+  margin: 0;
 }
 
-.logo {
-  position: absolute;
-  top: 20px;
-  left: 140px;
-  width: 80px;
-  height: 80px;
-  border-radius: 50%;
+.acceso-puntos {
+  list-style: none;
+  padding: 0;
+  margin: var(--e-6) 0 0;
+  display: grid;
+  gap: var(--e-3);
+}
+
+.acceso-puntos li {
   display: flex;
   align-items: center;
-  justify-content: center;
-  box-shadow: 0 6px 15px rgba(238, 233, 233, 0.2);
+  gap: var(--e-3);
+  color: #c6d0e2;
+  font-size: var(--txt-base);
+}
+
+.acceso-puntos i {
+  width: 26px;
+  height: 26px;
+  border-radius: var(--r-sm);
+  background: rgba(93, 139, 252, .16);
+  color: #8fb0ff;
+  display: grid;
+  place-items: center;
+  font-size: .8rem;
+  flex-shrink: 0;
+}
+
+.acceso-pie {
+  color: #6f7d95;
+  font-size: var(--txt-xs);
+}
+
+/* ---------------- Panel del formulario ---------------- */
+.acceso-form {
+  display: grid;
+  place-items: center;
+  padding: var(--e-6) var(--e-5);
+}
+
+.acceso-caja {
+  width: 100%;
+  max-width: 380px;
+}
+
+.acceso-caja h1 {
+  font-size: var(--txt-2xl);
+  margin-bottom: var(--e-1);
+}
+
+.acceso-caja .intro {
+  color: var(--texto-2);
+  margin-bottom: var(--e-5);
+}
+
+.campo {
+  margin-bottom: var(--e-4);
+}
+
+/* Envoltura para el ojo de mostrar/ocultar contrasena */
+.campo-clave {
+  position: relative;
+}
+
+.campo-clave .form-control {
+  padding-right: 2.75rem;
+}
+
+.ojo {
+  position: absolute;
+  right: .25rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2.25rem;
+  height: 2.25rem;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: var(--r-sm);
+  color: var(--texto-3);
+  transition: color var(--rapido), background-color var(--rapido);
+}
+
+.ojo:hover {
+  color: var(--texto);
+  background: var(--gris-100);
+}
+
+/* Credenciales de demostracion */
+.acceso-demo {
+  margin-top: var(--e-5);
+  padding: var(--e-3);
+  border: 1px dashed var(--borde-fuerte);
+  border-radius: var(--r);
+  background: var(--gris-50);
+  font-size: var(--txt-xs);
+  color: var(--texto-2);
+  line-height: 1.7;
+}
+
+.acceso-demo strong {
+  color: var(--texto);
+}
+
+@media (max-width: 991.98px) {
+  .acceso {
+    grid-template-columns: 1fr;
+  }
+
+  .acceso-marca {
+    display: none;
+  }
 }

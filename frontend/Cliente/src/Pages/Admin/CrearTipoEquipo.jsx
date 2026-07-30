@@ -17,17 +17,12 @@ export default function CrearTipoEquipo() {
   const [globalErr, setGlobalErr] = useState(null);
   const navigate = useNavigate();
 
-  const styles = `
-    .liftable{transition:transform .15s ease,box-shadow .15s ease}
-    .liftable:hover{transform:translateY(-2px);box-shadow:0 .5rem 1rem rgba(0,0,0,.08)}
-    .req-asterisk::after{content:" *";color:#dc3545;font-weight:600}
-  `;
 
   const onSubmit = async (raw) => {
     setGlobalOk(null); setGlobalErr(null);
     const data = { ...raw, nombre_tipo_equipo: raw.nombre_tipo_equipo?.trim() };
     try {
-      await Axios.post("http://localhost:3000/api/tiposEquipos", data, { withCredentials: true });
+      await Axios.post("http://localhost:3001/api/tiposEquipos", data, { withCredentials: true });
       reset();
       setGlobalOk("Tipo de equipo creado correctamente.");
       setTimeout(() => navigate("/ConsultarTipoEquipo"), 600);
@@ -45,7 +40,6 @@ export default function CrearTipoEquipo() {
 
   return (
     <div className="min-vh-100 d-flex flex-column">
-      <style>{styles}</style>
       <NavBar />
 
       <div className="container flex-grow-1 py-4">

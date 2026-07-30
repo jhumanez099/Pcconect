@@ -54,17 +54,11 @@ export default function ConsultarUsuario() {
   const [deleting, setDeleting] = useState(false);
   const mounted = useRef(true);
 
-  const styles = `
-    .liftable { transition: transform .15s ease, box-shadow .15s ease; }
-    .liftable:hover { transform: translateY(-2px); box-shadow: 0 .5rem 1rem rgba(0,0,0,.08); }
-    .custom-overlay { background: rgba(0,0,0,.5); }
-    .custom-modal { position: relative; margin: auto; max-width: 720px; outline: none; }
-  `;
 
   const obtenerUsuarios = async () => {
     try {
       setLoading(true);
-      const res = await Axios.get("http://localhost:3000/api/usuarios", { withCredentials: true });
+      const res = await Axios.get("http://localhost:3001/api/usuarios", { withCredentials: true });
       if (!mounted.current) return;
       setUsuarios(res.data || []);
       setError(null);
@@ -77,7 +71,7 @@ export default function ConsultarUsuario() {
 
   const obtenerTiposUsuario = async () => {
     try {
-      const res = await Axios.get("http://localhost:3000/api/tiposUsuarios", { withCredentials: true });
+      const res = await Axios.get("http://localhost:3001/api/tiposUsuarios", { withCredentials: true });
       setTiposUsuario(res.data || []);
     } catch (e) {
       // no bloquea la vista; solo evita el select en edición
@@ -116,7 +110,7 @@ export default function ConsultarUsuario() {
   const editarUsuario = async () => {
     try {
       setSaving(true);
-      await Axios.put(`http://localhost:3000/api/usuarios/${editing.id_usuario}`, editing, { withCredentials: true });
+      await Axios.put(`http://localhost:3001/api/usuarios/${editing.id_usuario}`, editing, { withCredentials: true });
       await obtenerUsuarios();
       closeEdit();
     } catch (e) {
@@ -134,7 +128,7 @@ export default function ConsultarUsuario() {
     if (!toDelete) return;
     try {
       setDeleting(true);
-      await Axios.delete(`http://localhost:3000/api/usuarios/${toDelete.id_usuario}`, { withCredentials: true });
+      await Axios.delete(`http://localhost:3001/api/usuarios/${toDelete.id_usuario}`, { withCredentials: true });
       setUsuarios((prev) => prev.filter((x) => x.id_usuario !== toDelete.id_usuario));
       closeConfirm();
     } catch (e) {
@@ -147,7 +141,6 @@ export default function ConsultarUsuario() {
 
   return (
     <div className="min-vh-100 d-flex flex-column">
-      <style>{styles}</style>
       <NavBar />
 
       <div className="container flex-grow-1 py-4">

@@ -1,0 +1,119 @@
+/* =====================================================================
+   PCCONECT · Tokens del sistema de diseno
+   Fuente unica de color, tipografia, espaciado, radios y sombras.
+   Cambiar un valor aqui se propaga a toda la aplicacion.
+   ===================================================================== */
+
+:root {
+  /* ---- Marca ---- */
+  --marca-50:  #eef4ff;
+  --marca-100: #dbe6ff;
+  --marca-200: #bed2ff;
+  --marca-300: #91b4ff;
+  --marca-400: #5d8bfc;
+  --marca-500: #3b66f5;
+  --marca-600: #2447e3;
+  --marca-700: #1c35c7;
+  --marca-800: #1d2fa1;
+  --marca-900: #1d2d7f;
+
+  /* ---- Neutros ---- */
+  --gris-50:  #f8fafc;
+  --gris-100: #f1f5f9;
+  --gris-200: #e6ebf2;
+  --gris-300: #d3dbe6;
+  --gris-400: #9aa7b0;
+  --gris-500: #64748b;
+  --gris-600: #4b5768;
+  --gris-700: #364152;
+  --gris-800: #1f2937;
+  --gris-900: #111827;
+  --gris-950: #0b1220;
+
+  /* ---- Semanticos ---- */
+  --exito-50:  #ecfdf5;
+  --exito-500: #10b981;
+  --exito-700: #047857;
+
+  --alerta-50:  #fffbeb;
+  --alerta-500: #f59e0b;
+  --alerta-700: #b45309;
+
+  --peligro-50:  #fef2f2;
+  --peligro-500: #ef4444;
+  --peligro-600: #dc2626;
+  --peligro-700: #b91c1c;
+
+  --info-50:  #eff6ff;
+  --info-500: #3b82f6;
+  --info-700: #1d4ed8;
+
+  /* ---- Roles de superficie y texto ---- */
+  --fondo: #f5f7fb;
+  --superficie: #ffffff;
+  --superficie-2: var(--gris-50);
+  --borde: #e6ebf2;
+  --borde-fuerte: #d3dbe6;
+
+  --texto: var(--gris-900);
+  --texto-2: var(--gris-600);
+  --texto-3: var(--gris-500);
+  --texto-invertido: #ffffff;
+
+  /* ---- Barra lateral (oscura) ---- */
+  --panel: #0f172a;
+  --panel-2: #16213c;
+  --panel-borde: #23304f;
+  --panel-texto: #cbd5e1;
+  --panel-texto-2: #7e8ca3;
+
+  /* ---- Tipografia ---- */
+  --fuente: "Segoe UI", -apple-system, BlinkMacSystemFont, "Inter", Roboto,
+            "Helvetica Neue", Arial, sans-serif;
+
+  --txt-xs: .75rem;
+  --txt-sm: .8125rem;
+  --txt-base: .875rem;
+  --txt-md: 1rem;
+  --txt-lg: 1.125rem;
+  --txt-xl: 1.375rem;
+  --txt-2xl: 1.75rem;
+
+  /* ---- Espaciado (escala de 4px) ---- */
+  --e-1: .25rem;
+  --e-2: .5rem;
+  --e-3: .75rem;
+  --e-4: 1rem;
+  --e-5: 1.5rem;
+  --e-6: 2rem;
+  --e-7: 3rem;
+
+  /* ---- Radios ---- */
+  --r-sm: 6px;
+  --r: 10px;
+  --r-lg: 14px;
+  --r-full: 999px;
+
+  /* ---- Sombras ---- */
+  --sombra-xs: 0 1px 2px rgba(16, 24, 40, .05);
+  --sombra-sm: 0 1px 3px rgba(16, 24, 40, .08), 0 1px 2px rgba(16, 24, 40, .04);
+  --sombra: 0 4px 12px rgba(16, 24, 40, .07), 0 2px 4px rgba(16, 24, 40, .04);
+  --sombra-lg: 0 12px 32px rgba(16, 24, 40, .12), 0 4px 8px rgba(16, 24, 40, .05);
+  --sombra-xl: 0 24px 56px rgba(16, 24, 40, .18);
+  --anillo: 0 0 0 3px var(--marca-100);
+
+  /* ---- Medidas del shell ---- */
+  --ancho-sidebar: 260px;
+  --alto-topbar: 64px;
+
+  /* ---- Movimiento ---- */
+  --rapido: 140ms cubic-bezier(.4, 0, .2, 1);
+  --normal: 220ms cubic-bezier(.4, 0, .2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --rapido: 1ms;
+    --normal: 1ms;
+  }
+}

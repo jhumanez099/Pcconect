@@ -1,0 +1,469 @@
+/* =====================================================================
+   PCCONECT · Capa de componentes
+   Redefine las clases de Bootstrap que ya usan las 22 paginas
+   (.card, .table, .btn, .form-control, .badge, .modal...) para que todas
+   hereden el rediseno sin tener que editarlas una por una.
+   ===================================================================== */
+
+/* ---------------------------------------------------------------
+   Tarjetas
+   --------------------------------------------------------------- */
+.card {
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--r-lg);
+  box-shadow: var(--sombra-sm);
+}
+
+/* Las paginas traian .shadow / .shadow-sm de Bootstrap, que chocan con la
+   sombra del sistema. Se unifican. */
+.card.shadow,
+.card.shadow-sm {
+  box-shadow: var(--sombra-sm) !important;
+}
+
+.card-body {
+  padding: var(--e-5);
+}
+
+.card-header {
+  background: transparent;
+  border-bottom: 1px solid var(--borde);
+  padding: var(--e-4) var(--e-5);
+  font-weight: 600;
+}
+
+/* .liftable ya se usaba en varias paginas; ahora tiene un hover real */
+.liftable {
+  transition: transform var(--normal), box-shadow var(--normal);
+}
+
+.liftable:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--sombra) !important;
+}
+
+/* ---------------------------------------------------------------
+   Tablas
+   --------------------------------------------------------------- */
+.table {
+  --bs-table-bg: transparent;
+  margin: 0;
+  color: var(--texto);
+  border-color: var(--borde);
+}
+
+.table > thead > tr > th {
+  background: var(--superficie-2);
+  color: var(--texto-2);
+  font-size: var(--txt-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  white-space: nowrap;
+  padding: var(--e-3) var(--e-4);
+  border-bottom: 1px solid var(--borde);
+  vertical-align: middle;
+}
+
+.table > tbody > tr > td {
+  padding: var(--e-3) var(--e-4);
+  border-bottom: 1px solid var(--borde);
+  vertical-align: middle;
+  color: var(--texto);
+}
+
+.table > tbody > tr:last-child > td {
+  border-bottom: 0;
+}
+
+.table > tbody > tr {
+  transition: background-color var(--rapido);
+}
+
+.table > tbody > tr:hover > td {
+  background-color: var(--marca-50);
+}
+
+/* Encabezado que se queda fijo al hacer scroll dentro de la tabla */
+.tabla-scroll {
+  max-height: 60vh;
+  overflow: auto;
+  border-radius: var(--r);
+  border: 1px solid var(--borde);
+}
+
+.tabla-scroll .table > thead > tr > th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+/* Envoltura para que la tabla nunca desborde la pagina en pantallas chicas */
+.tabla-envoltura {
+  width: 100%;
+  overflow-x: auto;
+}
+
+/* ---------------------------------------------------------------
+   Botones
+   --------------------------------------------------------------- */
+.btn {
+  --bs-btn-focus-box-shadow: var(--anillo);
+  border-radius: var(--r-sm);
+  font-size: var(--txt-base);
+  font-weight: 500;
+  padding: .5rem .875rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  transition: background-color var(--rapido), border-color var(--rapido),
+              color var(--rapido), box-shadow var(--rapido), transform var(--rapido);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-sm {
+  padding: .3rem .6rem;
+  font-size: var(--txt-sm);
+}
+
+.btn-lg {
+  padding: .7rem 1.1rem;
+  font-size: var(--txt-md);
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--marca-600);
+  --bs-btn-border-color: var(--marca-600);
+  --bs-btn-hover-bg: var(--marca-700);
+  --bs-btn-hover-border-color: var(--marca-700);
+  --bs-btn-active-bg: var(--marca-800);
+  --bs-btn-active-border-color: var(--marca-800);
+  --bs-btn-disabled-bg: var(--marca-300);
+  --bs-btn-disabled-border-color: var(--marca-300);
+  box-shadow: var(--sombra-xs);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--marca-600);
+  --bs-btn-border-color: var(--borde-fuerte);
+  --bs-btn-hover-bg: var(--marca-50);
+  --bs-btn-hover-border-color: var(--marca-300);
+  --bs-btn-hover-color: var(--marca-700);
+}
+
+.btn-outline-secondary {
+  --bs-btn-color: var(--texto-2);
+  --bs-btn-border-color: var(--borde-fuerte);
+  --bs-btn-hover-bg: var(--gris-100);
+  --bs-btn-hover-border-color: var(--borde-fuerte);
+  --bs-btn-hover-color: var(--texto);
+}
+
+.btn-danger {
+  --bs-btn-bg: var(--peligro-600);
+  --bs-btn-border-color: var(--peligro-600);
+  --bs-btn-hover-bg: var(--peligro-700);
+  --bs-btn-hover-border-color: var(--peligro-700);
+}
+
+.btn-outline-danger {
+  --bs-btn-color: var(--peligro-600);
+  --bs-btn-border-color: var(--borde-fuerte);
+  --bs-btn-hover-bg: var(--peligro-50);
+  --bs-btn-hover-border-color: var(--peligro-500);
+  --bs-btn-hover-color: var(--peligro-700);
+}
+
+.btn-success {
+  --bs-btn-bg: var(--exito-500);
+  --bs-btn-border-color: var(--exito-500);
+  --bs-btn-hover-bg: var(--exito-700);
+  --bs-btn-hover-border-color: var(--exito-700);
+}
+
+/* ---------------------------------------------------------------
+   Formularios
+   --------------------------------------------------------------- */
+.form-label {
+  font-size: var(--txt-sm);
+  font-weight: 500;
+  color: var(--texto-2);
+  margin-bottom: .375rem;
+}
+
+/* Marca de campo obligatorio. Venia definida en un <style> inline repetido
+   en varias paginas; ahora vive aqui una sola vez. */
+.req-asterisk::after {
+  content: " *";
+  color: var(--peligro-500);
+  font-weight: 600;
+}
+
+.form-control,
+.form-select {
+  background-color: var(--superficie);
+  border: 1px solid var(--borde-fuerte);
+  border-radius: var(--r-sm);
+  color: var(--texto);
+  font-size: var(--txt-base);
+  padding: .5rem .75rem;
+  transition: border-color var(--rapido), box-shadow var(--rapido);
+}
+
+.form-control::placeholder {
+  color: var(--texto-3);
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--marca-500);
+  box-shadow: var(--anillo);
+  outline: none;
+}
+
+.form-control:disabled,
+.form-select:disabled {
+  background-color: var(--gris-100);
+  color: var(--texto-3);
+}
+
+.form-control.is-invalid,
+.form-select.is-invalid {
+  border-color: var(--peligro-500);
+}
+
+.input-group-text {
+  background-color: var(--superficie-2);
+  border: 1px solid var(--borde-fuerte);
+  color: var(--texto-3);
+  border-radius: var(--r-sm);
+}
+
+/* ---------------------------------------------------------------
+   Distintivos de estado
+   --------------------------------------------------------------- */
+.badge {
+  font-size: var(--txt-xs);
+  font-weight: 600;
+  letter-spacing: .02em;
+  padding: .3rem .6rem;
+  border-radius: var(--r-full);
+}
+
+/* Pastilla de estado con punto. Se colorea sola segun el texto usando
+   los atributos data-estado que se aplican en las paginas. */
+.pastilla {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .25rem .625rem;
+  border-radius: var(--r-full);
+  font-size: var(--txt-xs);
+  font-weight: 600;
+  text-transform: capitalize;
+  border: 1px solid transparent;
+  background: var(--gris-100);
+  color: var(--texto-2);
+  border-color: var(--borde);
+}
+
+.pastilla::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+.pastilla-exito {
+  background: var(--exito-50);
+  color: var(--exito-700);
+  border-color: color-mix(in srgb, var(--exito-500) 25%, transparent);
+}
+
+.pastilla-alerta {
+  background: var(--alerta-50);
+  color: var(--alerta-700);
+  border-color: color-mix(in srgb, var(--alerta-500) 30%, transparent);
+}
+
+.pastilla-peligro {
+  background: var(--peligro-50);
+  color: var(--peligro-700);
+  border-color: color-mix(in srgb, var(--peligro-500) 25%, transparent);
+}
+
+.pastilla-info {
+  background: var(--info-50);
+  color: var(--info-700);
+  border-color: color-mix(in srgb, var(--info-500) 25%, transparent);
+}
+
+/* ---------------------------------------------------------------
+   Encabezado de pagina
+   --------------------------------------------------------------- */
+.pagina-encabezado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--e-4);
+  margin-bottom: var(--e-5);
+}
+
+.pagina-encabezado h1 {
+  font-size: var(--txt-2xl);
+  margin-bottom: .125rem;
+}
+
+.pagina-encabezado .subtitulo {
+  color: var(--texto-2);
+  font-size: var(--txt-base);
+}
+
+/* Migas de pan */
+.migas {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  font-size: var(--txt-sm);
+  color: var(--texto-3);
+  margin-bottom: var(--e-3);
+}
+
+.migas a {
+  color: var(--texto-2);
+}
+
+.migas a:hover {
+  color: var(--marca-600);
+}
+
+/* ---------------------------------------------------------------
+   Estado vacio
+   --------------------------------------------------------------- */
+.estado-vacio {
+  text-align: center;
+  padding: var(--e-7) var(--e-4);
+  color: var(--texto-2);
+}
+
+.estado-vacio i {
+  font-size: 2.5rem;
+  color: var(--gris-300);
+  display: block;
+  margin-bottom: var(--e-3);
+}
+
+.estado-vacio h3 {
+  font-size: var(--txt-md);
+  margin-bottom: var(--e-1);
+}
+
+.estado-vacio p {
+  font-size: var(--txt-sm);
+  margin: 0 auto;
+  max-width: 42ch;
+}
+
+/* ---------------------------------------------------------------
+   Carga (esqueletos)
+   --------------------------------------------------------------- */
+.esqueleto {
+  background: linear-gradient(90deg, var(--gris-100) 25%, var(--gris-200) 37%, var(--gris-100) 63%);
+  background-size: 400% 100%;
+  animation: brillo 1.4s ease infinite;
+  border-radius: var(--r-sm);
+}
+
+@keyframes brillo {
+  0%   { background-position: 100% 50%; }
+  100% { background-position: 0 50%; }
+}
+
+/* ---------------------------------------------------------------
+   Modales (las paginas usan .custom-overlay / .custom-modal)
+   --------------------------------------------------------------- */
+.custom-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(11, 18, 32, .55);
+  backdrop-filter: blur(3px);
+  z-index: 1050;
+  display: grid;
+  place-items: center;
+  padding: var(--e-4);
+  animation: entrar var(--rapido) both;
+}
+
+/* Antes estaba en position:absolute con left:30% y translate(-50%,-50%),
+   lo que descentraba el modal. Ahora lo centra la rejilla del overlay. */
+.custom-modal {
+  position: relative;
+  top: auto;
+  left: auto;
+  transform: none;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--r-lg);
+  padding: var(--e-5);
+  width: 100%;
+  max-width: 920px;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: var(--sombra-xl);
+  animation: entrar var(--normal) both;
+}
+
+.custom-modal .modal-header {
+  border-bottom: 1px solid var(--borde);
+  padding: 0 0 var(--e-3);
+  margin-bottom: var(--e-4);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.custom-modal .modal-title {
+  font-size: var(--txt-lg);
+  font-weight: 600;
+  color: var(--texto);
+}
+
+.custom-modal .modal-footer {
+  background: transparent;
+  border-top: 1px solid var(--borde);
+  padding: var(--e-4) 0 0;
+  margin-top: var(--e-4);
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--e-2);
+}
+
+/* ---------------------------------------------------------------
+   Alertas
+   --------------------------------------------------------------- */
+.alert {
+  border-radius: var(--r);
+  border: 1px solid transparent;
+  font-size: var(--txt-base);
+  padding: var(--e-3) var(--e-4);
+}
+
+.alert-danger {
+  background: var(--peligro-50);
+  border-color: color-mix(in srgb, var(--peligro-500) 25%, transparent);
+  color: var(--peligro-700);
+}
+
+.alert-success {
+  background: var(--exito-50);
+  border-color: color-mix(in srgb, var(--exito-500) 25%, transparent);
+  color: var(--exito-700);
+}

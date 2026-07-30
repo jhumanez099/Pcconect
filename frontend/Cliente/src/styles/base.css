@@ -1,0 +1,121 @@
+/* =====================================================================
+   PCCONECT · Base
+   Ajustes globales sobre Bootstrap. Se carga DESPUES de bootstrap.min.css
+   (ver main.jsx) para poder redefinir sus valores por defecto.
+   ===================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--fondo);
+  font-family: var(--fuente);
+  font-size: var(--txt-base);
+  line-height: 1.55;
+  color: var(--texto);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Cuando el shell (sidebar + topbar) esta montado, se reserva su espacio.
+   La clase la pone y la quita AppShell, de modo que el login —que no lleva
+   shell— no queda desplazado. Se hace desde el body porque cada pagina tiene
+   un markup distinto (main.container, div.container, div.d-flex...). */
+body.con-shell {
+  padding-left: var(--ancho-sidebar);
+  padding-top: var(--alto-topbar);
+  transition: padding-left var(--normal);
+}
+
+body.con-shell.sidebar-oculto {
+  padding-left: 0;
+}
+
+@media (max-width: 991.98px) {
+  body.con-shell {
+    padding-left: 0;
+  }
+}
+
+/* --- Tipografia --- */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--texto);
+  font-weight: 600;
+  letter-spacing: -0.011em;
+  margin: 0;
+}
+
+h1, .h1 { font-size: var(--txt-2xl); }
+h2, .h2 { font-size: var(--txt-xl); }
+h3, .h3 { font-size: var(--txt-lg); }
+
+a {
+  color: var(--marca-600);
+  text-decoration: none;
+  transition: color var(--rapido);
+}
+
+a:hover {
+  color: var(--marca-700);
+}
+
+/* --- Foco visible y coherente en toda la app --- */
+:focus-visible {
+  outline: 2px solid var(--marca-500);
+  outline-offset: 2px;
+  border-radius: var(--r-sm);
+}
+
+/* --- Barra de scroll --- */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--gris-300) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: var(--gris-300);
+  border-radius: var(--r-full);
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--gris-400);
+}
+
+/* --- Utilidades propias --- */
+.texto-suave { color: var(--texto-2); }
+.texto-tenue { color: var(--texto-3); }
+
+.pila-1 { display: flex; flex-direction: column; gap: var(--e-1); }
+.pila-2 { display: flex; flex-direction: column; gap: var(--e-2); }
+.pila-4 { display: flex; flex-direction: column; gap: var(--e-4); }
+
+/* Numeros tabulares: alinea cifras en columnas de tablas y KPIs */
+.cifras {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* Aparicion suave del contenido al cambiar de pagina */
+@keyframes entrar {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.aparecer {
+  animation: entrar var(--normal) both;
+}

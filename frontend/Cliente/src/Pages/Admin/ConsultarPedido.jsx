@@ -3,7 +3,7 @@ import Axios from "axios";
 import NavBar from "../../components/Navbar";
 import Modal from "react-modal";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 
 export default function ConsultarPedido() {
   const navigate = useNavigate();
@@ -41,23 +41,16 @@ export default function ConsultarPedido() {
 
   const mounted = useRef(true);
 
-  const styles = `
-    .liftable{transition:transform .15s ease,box-shadow .15s ease}
-    .liftable:hover{transform:translateY(-2px);box-shadow:0 .5rem 1rem rgba(0,0,0,.08)}
-    .custom-overlay{background:rgba(0,0,0,.5)}
-    .custom-modal{position:relative;margin:auto;max-width:980px;outline:none}
-    .table thead th{position:sticky;top:0;z-index:1}
-  `;
 
   const fmtCOP = (n) => new Intl.NumberFormat("es-CO",{style:"currency",currency:"COP"}).format(Number(n||0));
   const ymd = (d) => (d ? new Date(d).toISOString().slice(0,10) : "");
 
   const fetchCatalogos = async () => {
     const [c, u, t, e] = await Promise.all([
-      Axios.get("http://localhost:3000/api/clientes", { withCredentials: true }),
-      Axios.get("http://localhost:3000/api/usuarios", { withCredentials: true }),
-      Axios.get("http://localhost:3000/api/tiposPedidos", { withCredentials: true }),
-      Axios.get("http://localhost:3000/api/equipos", { withCredentials: true }),
+      Axios.get("http://localhost:3001/api/clientes", { withCredentials: true }),
+      Axios.get("http://localhost:3001/api/usuarios", { withCredentials: true }),
+      Axios.get("http://localhost:3001/api/tiposPedidos", { withCredentials: true }),
+      Axios.get("http://localhost:3001/api/equipos", { withCredentials: true }),
     ]);
     setClientes(c.data || []);
     setUsuarios(u.data || []);
@@ -68,7 +61,7 @@ export default function ConsultarPedido() {
   const fetchPedidos = async () => {
     try {
       setLoading(true);
-      const res = await Axios.get("http://localhost:3000/api/pedidos", { withCredentials: true });
+      const res = await Axios.get("http://localhost:3001/api/pedidos", { withCredentials: true });
       if (!mounted.current) return;
       setPedidos(res.data || []);
       setLoadError(null);
@@ -111,7 +104,7 @@ export default function ConsultarPedido() {
   // Ver detalles (solo lectura)
   const openVerModal = async (pedido) => {
     try {
-      const res = await Axios.get(`http://localhost:3000/api/pedidos/${pedido.id_pedido}/detalle`, { withCredentials: true });
+      const res = await Axios.get(`http://localhost:3001/api/pedidos/${pedido.id_pedido}/detalle`, { withCredentials: true });
       setVerDetalles(res.data || []);
       setIsVerModalOpen(true);
     } catch {
@@ -136,7 +129,7 @@ export default function ConsultarPedido() {
     });
 
     try {
-      const res = await Axios.get(`http://localhost:3000/api/pedidos/${pedido.id_pedido}/detalle`, { withCredentials: true });
+      const res = await Axios.get(`http://localhost:3001/api/pedidos/${pedido.id_pedido}/detalle`, { withCredentials: true });
       const dets = (res.data || []).map(d => ({
         ...d,
         // normaliza campos de edición
@@ -194,7 +187,7 @@ export default function ConsultarPedido() {
   const eliminarPedidoConfirm = async () => {
     try {
       setDeleting(true);
-      await Axios.delete(`http://localhost:3000/api/pedidos/${confirmDeletePedidoId}`, { withCredentials: true });
+      await Axios.delete(`http://localhost:3001/api/pedidos/${confirmDeletePedidoId}`, { withCredentials: true });
       setPedidos(prev => prev.filter(p => p.id_pedido !== confirmDeletePedidoId));
     } catch (e) {
       console.error(e);
@@ -231,7 +224,7 @@ export default function ConsultarPedido() {
         })),
       };
 
-      await Axios.put(`http://localhost:3000/api/pedidos/${editingPedido.id_pedido}`, datos, { withCredentials: true });
+      await Axios.put(`http://localhost:3001/api/pedidos/${editingPedido.id_pedido}`, datos, { withCredentials: true });
       alert("Pedido actualizado con éxito.");
       await fetchPedidos();
       closeModal();
@@ -244,18 +237,36 @@ export default function ConsultarPedido() {
   };
 
   return (
-    <div className="min-vh-100 d-flex flex-column">
-      <style>{styles}</style>
+    <>
       <NavBar />
 
-      <div className="d-flex justify-content-center align-items-center flex-grow-1 px-2">
-        <div className="w-100 bg-white rounded card shadow p-4 m-4 liftable" style={{ maxWidth: "1100px" }}>
-          <div className="mb-4 position-relative">
-            <button className="btn btn-outline-primary position-absolute start-0" onClick={() => navigate('/MenuPedido')}>
-              ← Menú Pedido
-            </button>
-            <h1 className="text-center h4">Consultar pedidos</h1>
+      <main className="container-fluid px-4 py-4 aparecer">
+        <nav className="migas" aria-label="Ruta">
+          <Link to="/MenuPrincipal">Inicio</Link>
+          <i className="bi bi-chevron-right" style={{ fontSize: ".65rem" }} aria-hidden="true" />
+          <Link to="/MenuPedido">Pedidos</Link>
+          <i className="bi bi-chevron-right" style={{ fontSize: ".65rem" }} aria-hidden="true" />
+          <span>Consultar</span>
+        </nav>
+
+        <div className="pagina-encabezado">
+          <div>
+            <h1>Pedidos</h1>
+            <p className="subtitulo mb-0">Consulta, edita y revisa el detalle de cada pedido.</p>
           </div>
+          <div className="d-flex align-items-center gap-2">
+            <button className="btn btn-outline-secondary" onClick={() => navigate('/MenuPedido')}>
+              <i className="bi bi-arrow-left" aria-hidden="true" />
+              Volver
+            </button>
+            <Link to="/CrearPedido" className="btn btn-primary">
+              <i className="bi bi-plus-lg" aria-hidden="true" />
+              Nuevo pedido
+            </Link>
+          </div>
+        </div>
+
+        <div className="card p-4">
 
           <div className="input-group mb-3" style={{ maxWidth: 480 }}>
             <span className="input-group-text"><i className="bi bi-search" /></span>
@@ -312,7 +323,18 @@ export default function ConsultarPedido() {
                       <td>{p.nombre_tipo_pedido}</td>
                       <td>{fmtCOP(p.precio_total_pedido)}</td>
                       <td>
-                        <span className={`badge ${p.estado_pedido === "Activo" ? "bg-success" : p.estado_pedido === "Finalizado" ? "bg-primary" : "bg-secondary"}`}>
+                        {/* La comparacion iba contra "Activo"/"Finalizado" con
+                            mayuscula inicial, pero la base guarda los estados en
+                            minuscula: todos salian grises. */}
+                        <span className={`pastilla ${
+                          ["activo", "finalizado", "completado"].includes((p.estado_pedido || "").toLowerCase())
+                            ? "pastilla-exito"
+                            : ["pendiente", "en proceso"].includes((p.estado_pedido || "").toLowerCase())
+                            ? "pastilla-alerta"
+                            : ["cancelado", "rechazado"].includes((p.estado_pedido || "").toLowerCase())
+                            ? "pastilla-peligro"
+                            : "pastilla-info"
+                        }`}>
                           {p.estado_pedido}
                         </span>
                       </td>
@@ -340,7 +362,7 @@ export default function ConsultarPedido() {
             </div>
           )}
         </div>
-      </div>
+      </main>
 
       {/* Modal editar */}
       <Modal isOpen={isModalOpen} onRequestClose={closeModal} className="custom-modal" overlayClassName="custom-overlay" ariaHideApp={false}>
@@ -602,6 +624,6 @@ export default function ConsultarPedido() {
           </div>
         </div>
       </Modal>
-    </div>
+    </>
   );
 }

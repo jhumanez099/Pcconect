@@ -2,7 +2,7 @@ import Axios from "axios";
 import NavBar from "../../components/Navbar";
 import Modal from "react-modal";
 import PropTypes from "prop-types";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 function ClienteRow({ cliente, onEliminar, onEditar }) {
@@ -14,9 +14,14 @@ function ClienteRow({ cliente, onEliminar, onEditar }) {
       <td>{cliente.correo_cliente}</td>
       <td>{cliente.encargado_cliente}</td>
       <td>
+        {/* La comparacion iba contra "Activo" con mayuscula, pero la base
+            guarda "activo": el estado siempre salia gris. Ahora no distingue
+            mayusculas. */}
         <span
-          className={`badge ${
-            cliente.estado_cliente === "Activo" ? "bg-success" : "bg-secondary"
+          className={`pastilla ${
+            (cliente.estado_cliente || "").toLowerCase() === "activo"
+              ? "pastilla-exito"
+              : "pastilla-peligro"
           }`}
         >
           {cliente.estado_cliente}
@@ -66,19 +71,11 @@ export default function ConsultarCliente() {
   const [deleting, setDeleting] = useState(false);
   const mounted = useRef(true);
 
-  // --- estilos locales
-  const styles = `
-    .liftable { transition: transform .15s ease, box-shadow .15s ease; }
-    .liftable:hover, .liftable:focus { transform: translateY(-2px); box-shadow: 0 .5rem 1rem rgba(0,0,0,.08); outline: none; }
-    .custom-overlay { background: rgba(0,0,0,.5); }
-    .custom-modal { position: relative; margin: auto; max-width: 720px; outline: none; }
-    .table thead th { position: sticky; top: 0; z-index: 1; }
-  `;
 
   const obtenerClientes = async () => {
     try {
       setLoading(true);
-      const res = await Axios.get("http://localhost:3000/api/clientes", {
+      const res = await Axios.get("http://localhost:3001/api/clientes", {
         withCredentials: true,
       });
       if (!mounted.current) return;
@@ -135,7 +132,7 @@ export default function ConsultarCliente() {
     try {
       setSaving(true);
       await Axios.put(
-        `http://localhost:3000/api/clientes/${editing.id_cliente}`,
+        `http://localhost:3001/api/clientes/${editing.id_cliente}`,
         editing,
         { withCredentials: true }
       );
@@ -163,7 +160,7 @@ export default function ConsultarCliente() {
     try {
       setDeleting(true);
       await Axios.delete(
-        `http://localhost:3000/api/clientes/${toDelete.id_cliente}`,
+        `http://localhost:3001/api/clientes/${toDelete.id_cliente}`,
         { withCredentials: true }
       );
       setClientes((prev) =>
@@ -178,23 +175,45 @@ export default function ConsultarCliente() {
     }
   };
   return (
-    <div className="min-vh-100 d-flex flex-column">
-      <style>{styles}</style>
+    <>
       <NavBar />
 
-      <div className="container flex-grow-1 py-4">
-        <div className="card shadow border-0 liftable">
+      <main className="container-fluid px-4 py-4 aparecer">
+        <nav className="migas" aria-label="Ruta">
+          <Link to="/MenuPrincipal">Inicio</Link>
+          <i className="bi bi-chevron-right" style={{ fontSize: ".65rem" }} aria-hidden="true" />
+          <Link to="/MenuCliente">Clientes</Link>
+          <i className="bi bi-chevron-right" style={{ fontSize: ".65rem" }} aria-hidden="true" />
+          <span>Consultar</span>
+        </nav>
+
+        <div className="pagina-encabezado">
+          <div>
+            <h1>Clientes</h1>
+            <p className="subtitulo mb-0">
+              {clientesFiltrados.length}{" "}
+              {clientesFiltrados.length === 1 ? "cliente" : "clientes"}
+              {busqueda ? " encontrados" : " registrados"}
+            </p>
+          </div>
+          <div className="d-flex align-items-center gap-2">
+            <button
+              className="btn btn-outline-secondary"
+              onClick={() => navigate("/MenuCliente")}
+            >
+              <i className="bi bi-arrow-left" aria-hidden="true" />
+              Volver
+            </button>
+            <Link to="/CrearCliente" className="btn btn-primary">
+              <i className="bi bi-plus-lg" aria-hidden="true" />
+              Nuevo cliente
+            </Link>
+          </div>
+        </div>
+
+        <div className="card">
           <div className="card-body p-4">
             <div className="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-3">
-              <div className="d-flex align-items-center gap-2">
-                <button
-                  className="btn btn-outline-secondary"
-                  onClick={() => navigate("/MenuCliente")}
-                >
-                  ← Volver a Menú Cliente
-                </button>
-                <h1 className="h4 mb-0">Consultar Clientes</h1>
-              </div>
               <div className="input-group" style={{ maxWidth: 420 }}>
                 <span className="input-group-text">
                   <i className="bi bi-search" />
@@ -261,11 +280,20 @@ export default function ConsultarCliente() {
                       ))
                     ) : (
                       <tr>
-                        <td
-                          colSpan="7"
-                          className="text-center text-body-secondary py-4"
-                        >
-                          Sin resultados.
+                        <td colSpan="7">
+                          <div className="estado-vacio">
+                            <i className="bi bi-people" aria-hidden="true" />
+                            <h3>
+                              {busqueda
+                                ? "Sin coincidencias"
+                                : "Aún no hay clientes"}
+                            </h3>
+                            <p>
+                              {busqueda
+                                ? `Ningún cliente coincide con “${busqueda}”. Prueba con otro término.`
+                                : "Registra tu primer cliente para empezar a crear pedidos."}
+                            </p>
+                          </div>
                         </td>
                       </tr>
                     )}
@@ -275,7 +303,7 @@ export default function ConsultarCliente() {
             )}
           </div>
         </div>
-      </div>
+      </main>
 
       {/* Modal editar */}
       <Modal
@@ -404,6 +432,6 @@ export default function ConsultarCliente() {
           </div>
         </div>
       </Modal>
-    </div>
+    </>
   );
 }

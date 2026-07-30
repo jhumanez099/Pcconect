@@ -43,17 +43,11 @@ export default function ConsultarTipoEquipo() {
   const [deleting, setDeleting] = useState(false);
   const mounted = useRef(true);
 
-  const styles = `
-    .liftable{transition:transform .15s ease,box-shadow .15s ease}
-    .liftable:hover{transform:translateY(-2px);box-shadow:0 .5rem 1rem rgba(0,0,0,.08)}
-    .custom-overlay{background:rgba(0,0,0,.5)}
-    .custom-modal{position:relative;margin:auto;max-width:600px;outline:none}
-  `;
 
   const obtener = async () => {
     try {
       setLoading(true);
-      const res = await Axios.get("http://localhost:3000/api/tiposEquipos", { withCredentials: true });
+      const res = await Axios.get("http://localhost:3001/api/tiposEquipos", { withCredentials: true });
       if (!mounted.current) return;
       setTipos(res.data || []);
       setError(null);
@@ -87,7 +81,7 @@ export default function ConsultarTipoEquipo() {
   const guardarEdicion = async () => {
     try {
       setSaving(true);
-      await Axios.put(`http://localhost:3000/api/tiposEquipos/${editing.id_tipo_equipo}`, editing, { withCredentials: true });
+      await Axios.put(`http://localhost:3001/api/tiposEquipos/${editing.id_tipo_equipo}`, editing, { withCredentials: true });
       await obtener();
       closeEdit();
     } catch (e) {
@@ -105,7 +99,7 @@ export default function ConsultarTipoEquipo() {
     if (!toDelete) return;
     try {
       setDeleting(true);
-      await Axios.delete(`http://localhost:3000/api/tiposEquipos/${toDelete.id_tipo_equipo}`, { withCredentials: true });
+      await Axios.delete(`http://localhost:3001/api/tiposEquipos/${toDelete.id_tipo_equipo}`, { withCredentials: true });
       setTipos((prev) => prev.filter((x) => x.id_tipo_equipo !== toDelete.id_tipo_equipo));
       closeConfirm();
     } catch (e) {
@@ -118,7 +112,6 @@ export default function ConsultarTipoEquipo() {
 
   return (
     <div className="min-vh-100 d-flex flex-column">
-      <style>{styles}</style>
       <NavBar />
 
       <div className="container flex-grow-1 py-4">

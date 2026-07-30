@@ -1,0 +1,135 @@
+/* =====================================================================
+   PCCONECT · Panel de control
+   ===================================================================== */
+
+.kpi-rejilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--e-4);
+  margin-bottom: var(--e-5);
+}
+
+.kpi {
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--r-lg);
+  padding: var(--e-4) var(--e-5);
+  box-shadow: var(--sombra-xs);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--e-3);
+  transition: box-shadow var(--normal), transform var(--normal);
+}
+
+.kpi:hover {
+  box-shadow: var(--sombra-sm);
+  transform: translateY(-2px);
+}
+
+.kpi .etiqueta {
+  font-size: var(--txt-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: var(--texto-3);
+  margin-bottom: var(--e-2);
+}
+
+.kpi .valor {
+  font-size: 1.875rem;
+  font-weight: 650;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--texto);
+}
+
+.kpi .nota {
+  font-size: var(--txt-xs);
+  color: var(--texto-3);
+  margin-top: var(--e-1);
+}
+
+.kpi .icono {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--r);
+  display: grid;
+  place-items: center;
+  font-size: 1.15rem;
+  flex-shrink: 0;
+}
+
+.icono-marca   { background: var(--marca-50);   color: var(--marca-600); }
+.icono-exito   { background: var(--exito-50);   color: var(--exito-700); }
+.icono-alerta  { background: var(--alerta-50);  color: var(--alerta-700); }
+.icono-info    { background: var(--info-50);    color: var(--info-700); }
+
+/* --- Distribucion de dos columnas --- */
+.panel-columnas {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: var(--e-4);
+  align-items: start;
+}
+
+@media (max-width: 991.98px) {
+  .panel-columnas {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --- Accesos rapidos --- */
+.acceso-rapido {
+  display: flex;
+  align-items: center;
+  gap: var(--e-3);
+  padding: var(--e-3);
+  border-radius: var(--r);
+  border: 1px solid transparent;
+  color: var(--texto);
+  transition: background-color var(--rapido), border-color var(--rapido);
+  width: 100%;
+  text-align: left;
+  background: transparent;
+}
+
+.acceso-rapido:hover {
+  background: var(--gris-50);
+  border-color: var(--borde);
+  color: var(--texto);
+}
+
+.acceso-rapido .icono {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--r-sm);
+  background: var(--gris-100);
+  color: var(--texto-2);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: background-color var(--rapido), color var(--rapido);
+}
+
+.acceso-rapido:hover .icono {
+  background: var(--marca-50);
+  color: var(--marca-600);
+}
+
+.acceso-rapido .nombre {
+  font-weight: 500;
+  font-size: var(--txt-base);
+}
+
+.acceso-rapido .flecha {
+  margin-left: auto;
+  color: var(--texto-3);
+  font-size: .8rem;
+  transition: transform var(--rapido);
+}
+
+.acceso-rapido:hover .flecha {
+  transform: translateX(3px);
+  color: var(--marca-600);
+}

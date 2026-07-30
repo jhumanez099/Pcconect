@@ -43,14 +43,6 @@ export default function CrearPedido() {
   const navigate = useNavigate();
   const mounted = useRef(true);
 
-  const styles = `
-    .liftable{transition:transform .15s ease,box-shadow .15s ease}
-    .liftable:hover{transform:translateY(-2px);box-shadow:0 .5rem 1rem rgba(0,0,0,.08)}
-    .req-asterisk::after{content:" *";color:#dc3545;font-weight:600}
-    .custom-overlay{background:rgba(0,0,0,.5)}
-    .custom-modal{position:relative;margin:auto;max-width:720px;outline:none}
-    .table thead th{position:sticky;top:0;z-index:1}
-  `;
 
   const fmtCOP = (n) => new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP" }).format(Number(n || 0));
 
@@ -61,10 +53,10 @@ export default function CrearPedido() {
       try {
         setLoadingCats(true);
         const [c, u, t, e] = await Promise.all([
-          Axios.get("http://localhost:3000/api/clientes", { withCredentials: true }),
-          Axios.get("http://localhost:3000/api/usuarios", { withCredentials: true }),
-          Axios.get("http://localhost:3000/api/tiposPedidos", { withCredentials: true }),
-          Axios.get("http://localhost:3000/api/equipos", { withCredentials: true }),
+          Axios.get("http://localhost:3001/api/clientes", { withCredentials: true }),
+          Axios.get("http://localhost:3001/api/usuarios", { withCredentials: true }),
+          Axios.get("http://localhost:3001/api/tiposPedidos", { withCredentials: true }),
+          Axios.get("http://localhost:3001/api/equipos", { withCredentials: true }),
         ]);
         if (!mounted.current) return;
         setClientes(c.data || []);
@@ -169,7 +161,7 @@ export default function CrearPedido() {
     };
 
     try {
-      await Axios.post("http://localhost:3000/api/pedidos", payload, { withCredentials: true });
+      await Axios.post("http://localhost:3001/api/pedidos", payload, { withCredentials: true });
       setGlobalOk("Pedido creado con éxito.");
       reset();
       setDetalles([]);
@@ -184,7 +176,6 @@ export default function CrearPedido() {
 
   return (
     <div className="min-vh-100 d-flex flex-column">
-      <style>{styles}</style>
       <NavBar />
 
       <div className="container flex-grow-1 py-4">

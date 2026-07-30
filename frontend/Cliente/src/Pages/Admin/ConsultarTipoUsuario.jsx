@@ -69,23 +69,12 @@ export default function ConsultarTipoUsuario() {
 
   const mounted = useRef(true);
 
-  const styles = `
-
-    .liftable { transition: transform .15s ease, box-shadow .15s ease; }
-
-    .liftable:hover { transform: translateY(-2px); box-shadow: 0 .5rem 1rem rgba(0,0,0,.08); }
-
-    .custom-overlay { background: rgba(0,0,0,.5); }
-
-    .custom-modal { position: relative; margin: auto; max-width: 600px; outline: none; }
-
-  `;
 
   const obtener = async () => {
     try {
       setLoading(true);
 
-      const res = await Axios.get("http://localhost:3000/api/tiposUsuarios", {
+      const res = await Axios.get("http://localhost:3001/api/tiposUsuarios", {
         withCredentials: true,
       });
 
@@ -148,7 +137,7 @@ export default function ConsultarTipoUsuario() {
       setSaving(true);
 
       await Axios.put(
-        `http://localhost:3000/api/tiposUsuarios/${editing.id_tipo_usuario}`,
+        `http://localhost:3001/api/tiposUsuarios/${editing.id_tipo_usuario}`,
         editing,
         { withCredentials: true }
       );
@@ -184,7 +173,7 @@ export default function ConsultarTipoUsuario() {
       setDeleting(true);
 
       await Axios.delete(
-        `http://localhost:3000/api/tiposUsuarios/${toDelete.id_tipo_usuario}`,
+        `http://localhost:3001/api/tiposUsuarios/${toDelete.id_tipo_usuario}`,
         { withCredentials: true }
       );
 
@@ -204,7 +193,6 @@ export default function ConsultarTipoUsuario() {
 
   return (
     <div className="min-vh-100 d-flex flex-column">
-      <style>{styles}</style>
       <NavBar />
 
       <div className="container flex-grow-1 py-4">

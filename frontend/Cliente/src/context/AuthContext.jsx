@@ -11,7 +11,7 @@ export const AuthProvider = ({ children }) => {
     useEffect(() => {
         const checkAuth = async () => {
             try {
-                const response = await fetch("http://localhost:3000/api/auth/profile", {
+                const response = await fetch("http://localhost:3001/api/auth/profile", {
                     method: "GET",
                     credentials: "include",
                 });

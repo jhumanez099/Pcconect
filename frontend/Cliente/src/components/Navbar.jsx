@@ -1,84 +1,211 @@
-import { useContext, useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { useContext, useEffect, useRef, useState } from "react";
+import { useNavigate, useLocation, Link } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext";
+
+/**
+ * Shell de la aplicacion: barra lateral fija + barra superior.
+ *
+ * Se sigue exportando como NavBar porque las 22 paginas ya lo importan asi;
+ * cambiarlo obligaria a editarlas una por una.
+ *
+ * El desplazamiento del contenido se hace agregando la clase `con-shell` al
+ * <body> (ver base.css) en vez de envolver a las paginas, porque cada una
+ * tiene un markup distinto: main.container, div.container, div.d-flex...
+ */
+
+const GRUPOS = [
+  {
+    titulo: "General",
+    enlaces: [
+      { nombre: "Inicio", ruta: "/MenuPrincipal", icono: "bi-grid-1x2" },
+      { nombre: "Clientes", ruta: "/MenuCliente", icono: "bi-people" },
+      { nombre: "Usuarios", ruta: "/MenuUsuario", icono: "bi-person-badge" },
+    ],
+  },
+  {
+    titulo: "Operacion",
+    enlaces: [
+      { nombre: "Pedidos", ruta: "/MenuPedido", icono: "bi-bag-check" },
+      { nombre: "Equipos", ruta: "/MenuEquipo", icono: "bi-hdd-network" },
+    ],
+  },
+  {
+    titulo: "Configuracion",
+    enlaces: [
+      { nombre: "Tipos de pedido", ruta: "/MenuTipoPedido", icono: "bi-clipboard-check" },
+      { nombre: "Tipos de equipo", ruta: "/MenuTipoEquipo", icono: "bi-gear" },
+      { nombre: "Tipos de usuario", ruta: "/MenuTipoUsuario", icono: "bi-person-gear" },
+    ],
+  },
+];
+
+// Rutas de detalle que deben marcar activo su modulo en la barra lateral
+const PERTENECE_A = {
+  "/MenuCliente": ["/CrearCliente", "/ConsultarCliente"],
+  "/MenuUsuario": ["/CrearUsuario", "/ConsultarUsuario"],
+  "/MenuPedido": ["/CrearPedido", "/ConsultarPedido"],
+  "/MenuEquipo": ["/CrearEquipo", "/ConsultarEquipo"],
+  "/MenuTipoPedido": ["/CrearTipoPedido", "/ConsultarTipoPedido"],
+  "/MenuTipoEquipo": ["/CrearTipoEquipo", "/ConsultarTipoEquipo"],
+  "/MenuTipoUsuario": ["/CrearTipoUsuario", "/ConsultarTipoUsuario"],
+};
 
 export default function NavBar() {
   const navigate = useNavigate();
+  const location = useLocation();
   const { user, setUser } = useContext(AuthContext);
-  const [showDropdown, setShowDropdown] = useState(false);
 
-  const handleLogout = async () => {
+  const [menuAbierto, setMenuAbierto] = useState(false);   // menu de usuario
+  const [barraAbierta, setBarraAbierta] = useState(false); // barra lateral en movil
+  const menuRef = useRef(null);
+
+  // Reserva el espacio del shell mientras esta montado
+  useEffect(() => {
+    document.body.classList.add("con-shell");
+    return () => document.body.classList.remove("con-shell");
+  }, []);
+
+  // Cierra la barra lateral al navegar (relevante en movil)
+  useEffect(() => {
+    setBarraAbierta(false);
+  }, [location.pathname]);
+
+  // Cierra el menu de usuario al hacer clic fuera o pulsar Escape
+  useEffect(() => {
+    if (!menuAbierto) return;
+
+    const alHacerClic = (e) => {
+      if (menuRef.current && !menuRef.current.contains(e.target)) {
+        setMenuAbierto(false);
+      }
+    };
+    const alPulsar = (e) => {
+      if (e.key === "Escape") setMenuAbierto(false);
+    };
+
+    document.addEventListener("mousedown", alHacerClic);
+    document.addEventListener("keydown", alPulsar);
+    return () => {
+      document.removeEventListener("mousedown", alHacerClic);
+      document.removeEventListener("keydown", alPulsar);
+    };
+  }, [menuAbierto]);
+
+  const esActivo = (ruta) =>
+    location.pathname === ruta || (PERTENECE_A[ruta] || []).includes(location.pathname);
+
+  const cerrarSesion = async () => {
     try {
-      const response = await fetch("http://localhost:3000/api/auth/logout", {
+      const respuesta = await fetch("http://localhost:3001/api/auth/logout", {
         method: "POST",
         credentials: "include",
       });
 
-      if (response.ok) {
-        alert("Sesión cerrada correctamente");
+      if (respuesta.ok) {
         setUser(null);
         navigate("/");
       } else {
-        alert("Error al cerrar sesión");
+        console.error("Error al cerrar sesión");
       }
     } catch (error) {
       console.error("Error al cerrar sesión:", error);
-      alert("Error inesperado al cerrar sesión");
     }
   };
 
+  const nombre = user?.nombre || user?.nombre_usuario || "Usuario";
+  const iniciales = nombre
+    .split(" ")
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((p) => p[0])
+    .join("")
+    .toUpperCase();
+
   return (
-    <nav className="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
-      <div className="container-fluid px-4">
-        <Link className="navbar-brand fw-bold text-white fs-4" to="/MenuPrincipal">PCCONECT</Link>
+    <>
+      <aside className={`sidebar ${barraAbierta ? "abierta" : ""}`}>
+        <Link to="/MenuPrincipal" className="sidebar-marca">
+          <span className="sidebar-logo">
+            <i className="bi bi-pc-display" aria-hidden="true"></i>
+          </span>
+          <span>
+            <span className="nombre d-block">PCCONECT</span>
+            <span className="lema">Gestión de pedidos</span>
+          </span>
+        </Link>
 
-        <div className="collapse navbar-collapse">
-          <ul className="navbar-nav ms-auto mb-2 mb-lg-0 d-flex gap-3">
-            <li className="nav-item">
-              <Link className="nav-link text-white fw-semibold" to="/MenuCliente">
-                <i className="bi bi-people-fill me-1"></i>Clientes
-              </Link>
-            </li>
-            <li className="nav-item">
-              <Link className="nav-link text-white fw-semibold" to="/MenuUsuario">
-                <i className="bi bi-person-lines-fill me-1"></i>Usuarios
-              </Link>
-            </li>
-            <li className="nav-item">
-              <Link className="nav-link text-white fw-semibold" to="/MenuPedido">
-                <i className="bi bi-box-seam me-1"></i>Pedidos
-              </Link>
-            </li>
-            <li className="nav-item">
-              <Link className="nav-link text-white fw-semibold" to="/MenuEquipo">
-                <i className="bi bi-hdd-network me-1"></i>Equipos
-              </Link>
-            </li>
-          </ul>
+        <nav className="sidebar-nav" aria-label="Navegación principal">
+          {GRUPOS.map((grupo) => (
+            <div className="sidebar-grupo" key={grupo.titulo}>
+              <p className="sidebar-grupo-titulo">{grupo.titulo}</p>
+              {grupo.enlaces.map((enlace) => (
+                <Link
+                  key={enlace.ruta}
+                  to={enlace.ruta}
+                  className={`sidebar-enlace ${esActivo(enlace.ruta) ? "activo" : ""}`}
+                  aria-current={esActivo(enlace.ruta) ? "page" : undefined}
+                >
+                  <i className={`bi ${enlace.icono}`} aria-hidden="true"></i>
+                  {enlace.nombre}
+                </Link>
+              ))}
+            </div>
+          ))}
+        </nav>
+
+        <div className="sidebar-pie">
+          <span>PCCONECT</span>
+          <span>v1.0</span>
         </div>
+      </aside>
 
-        {user && (
-          <div className="dropdown ms-3">
-            <button
-              className="btn btn-outline-light dropdown-toggle d-flex align-items-center"
-              id="userDropdowm"
-              onClick={() => setShowDropdown(!showDropdown)}
-              type="button"
-              data-bs-toggle="dropdown"
-              aria-expanded="false"
-            >
-              <i className="bi bi-person-circle me-2 fs-5"></i> Usuario
-            </button>
-            <ul className={`dropdown-menu dropdown-menu-end ${showDropdown ? "show" : "" } mt-2 shadow`}>
-              <li>
-                <button className="dropdown-item text-danger" onClick={handleLogout}>
-                  <i className="bi bi-box-arrow-right me-2"></i>Cerrar sesión
-                </button>
-              </li>
-            </ul>
-          </div>
-        )}
-      </div>
-    </nav>
+      {barraAbierta && (
+        <div className="sidebar-velo" onClick={() => setBarraAbierta(false)} aria-hidden="true" />
+      )}
+
+      <header className="topbar">
+        <button
+          type="button"
+          className="topbar-boton-menu d-lg-none"
+          onClick={() => setBarraAbierta((v) => !v)}
+          aria-label="Abrir menú"
+        >
+          <i className="bi bi-list" aria-hidden="true"></i>
+        </button>
+
+        <div className="topbar-derecha">
+          {user && (
+            <div className="usuario-menu" ref={menuRef}>
+              <button
+                type="button"
+                className="usuario-boton"
+                onClick={() => setMenuAbierto((v) => !v)}
+                aria-haspopup="menu"
+                aria-expanded={menuAbierto}
+              >
+                <span className="avatar">{iniciales || "U"}</span>
+                <span className="d-none d-sm-inline">{nombre}</span>
+                <i className="bi bi-chevron-down" style={{ fontSize: ".7rem" }} aria-hidden="true"></i>
+              </button>
+
+              {menuAbierto && (
+                <div className="usuario-panel" role="menu">
+                  <div className="cabecera">
+                    <div className="nombre">{nombre}</div>
+                    {user?.correo_usuario && (
+                      <div className="correo">{user.correo_usuario}</div>
+                    )}
+                  </div>
+                  <button type="button" onClick={cerrarSesion} role="menuitem">
+                    <i className="bi bi-box-arrow-right" aria-hidden="true"></i>
+                    Cerrar sesión
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      </header>
+    </>
   );
 }

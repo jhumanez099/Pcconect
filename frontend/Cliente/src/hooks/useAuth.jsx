@@ -7,7 +7,7 @@ export default function useAuth() {
     useEffect(() => {
         const obtenerPerfil = async () => {
             try {
-                const res = await fetch("http://localhost:3000/api/auth/profile", {
+                const res = await fetch("http://localhost:3001/api/auth/profile", {
                     credentials: "include",
                 });
 

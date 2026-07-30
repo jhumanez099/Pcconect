@@ -24,7 +24,7 @@ export default function CrearTipoUsuario() {
       nombre_tipo_usuario: raw.nombre_tipo_usuario?.trim(),
     };
     try {
-      await Axios.post("http://localhost:3000/api/tiposUsuarios", data, {
+      await Axios.post("http://localhost:3001/api/tiposUsuarios", data, {
         withCredentials: true,
       });
       reset();
@@ -44,7 +44,6 @@ export default function CrearTipoUsuario() {
 
   return (
     <div className="min-vh-100 d-flex flex-column">
-      <style>{`.liftable{transition:transform .15s,box-shadow .15s}.liftable:hover{transform:translateY(-2px);box-shadow:0 .5rem 1rem rgba(0,0,0,.08)}`}</style>
       <NavBar />
 
       <div className="container flex-grow-1 py-4">

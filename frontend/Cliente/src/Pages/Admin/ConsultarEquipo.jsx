@@ -57,18 +57,11 @@ export default function ConsultarEquipo() {
   const [deleting, setDeleting] = useState(false);
   const mounted = useRef(true);
 
-  const styles = `
-    .liftable{transition:transform .15s ease,box-shadow .15s ease}
-    .liftable:hover{transform:translateY(-2px);box-shadow:0 .5rem 1rem rgba(0,0,0,.08)}
-    .custom-overlay{background:rgba(0,0,0,.5)}
-    .custom-modal{position:relative;margin:auto;max-width:720px;outline:none}
-    .table thead th{position:sticky;top:0;z-index:1}
-  `;
 
   const obtenerEquipos = async () => {
     try {
       setLoading(true);
-      const res = await Axios.get("http://localhost:3000/api/equipos", { withCredentials: true });
+      const res = await Axios.get("http://localhost:3001/api/equipos", { withCredentials: true });
       if (!mounted.current) return;
       setEquipos(res.data || []);
       setError(null);
@@ -81,7 +74,7 @@ export default function ConsultarEquipo() {
 
   const obtenerTipos = async () => {
     try {
-      const res = await Axios.get("http://localhost:3000/api/tiposEquipos", { withCredentials: true });
+      const res = await Axios.get("http://localhost:3001/api/tiposEquipos", { withCredentials: true });
       setTipos(res.data || []);
     } catch (e) {
       console.error("Error al cargar tipos de equipo", e);
@@ -125,7 +118,7 @@ export default function ConsultarEquipo() {
   const guardarEdicion = async () => {
     try {
       setSaving(true);
-      await Axios.put(`http://localhost:3000/api/equipos/${editing.id_equipo}`, {
+      await Axios.put(`http://localhost:3001/api/equipos/${editing.id_equipo}`, {
         ...editing,
         // Asegura formato yyyy-mm-dd para el backend
         fecha_compra_equipo: editing.fecha_compra_equipo
@@ -149,7 +142,7 @@ export default function ConsultarEquipo() {
     if (!toDelete) return;
     try {
       setDeleting(true);
-      await Axios.delete(`http://localhost:3000/api/equipos/${toDelete.id_equipo}`, { withCredentials: true });
+      await Axios.delete(`http://localhost:3001/api/equipos/${toDelete.id_equipo}`, { withCredentials: true });
       setEquipos((prev) => prev.filter((x) => x.id_equipo !== toDelete.id_equipo));
       closeConfirm();
     } catch (e) {
@@ -162,7 +155,6 @@ export default function ConsultarEquipo() {
 
   return (
     <div className="min-vh-100 d-flex flex-column">
-      <style>{styles}</style>
       <NavBar />
 
       <div className="container flex-grow-1 py-4">

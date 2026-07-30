@@ -17,17 +17,12 @@ export default function CrearTipoPedido() {
   const [globalErr, setGlobalErr] = useState(null);
   const navigate = useNavigate();
 
-  const styles = `
-    .liftable{transition:transform .15s ease,box-shadow .15s ease}
-    .liftable:hover{transform:translateY(-2px);box-shadow:0 .5rem 1rem rgba(0,0,0,.08)}
-    .req-asterisk::after{content:" *";color:#dc3545;font-weight:600}
-  `;
 
   const onSubmit = async (raw) => {
     setGlobalOk(null); setGlobalErr(null);
     const data = { ...raw, nombre_tipo_pedido: raw.nombre_tipo_pedido?.trim() };
     try {
-      await Axios.post("http://localhost:3000/api/tiposPedidos", data, { withCredentials: true });
+      await Axios.post("http://localhost:3001/api/tiposPedidos", data, { withCredentials: true });
       reset();
       setGlobalOk("Tipo de pedido creado con éxito.");
       setTimeout(() => navigate("/ConsultarTipoPedido"), 600);
@@ -45,7 +40,6 @@ export default function CrearTipoPedido() {
 
   return (
     <div className="min-vh-100 d-flex flex-column">
-      <style>{styles}</style>
       <NavBar />
 
       <div className="container flex-grow-1 py-4">

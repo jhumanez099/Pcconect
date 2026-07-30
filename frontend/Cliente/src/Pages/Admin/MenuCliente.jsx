@@ -34,18 +34,6 @@ export default function MenuCliente() {
   return (
     <>
       {/* CSS incrustado */}
-      <style>{`
-        .liftable {
-          transition: transform .15s ease, box-shadow .15s ease;
-        }
-        .liftable:hover,
-        .liftable:focus {
-          transform: translateY(-2px);
-          box-shadow: 0 .5rem 1rem rgba(0,0,0,.08);
-          outline: none;
-        }
-      `}</style>
-
       <div className="min-vh-100 d-flex flex-column bg-light">
         <NavBar />
 

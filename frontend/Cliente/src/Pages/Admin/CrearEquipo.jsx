@@ -21,17 +21,12 @@ export default function CrearEquipo() {
 
   const navigate = useNavigate();
 
-  const styles = `
-    .liftable{transition:transform .15s ease,box-shadow .15s ease}
-    .liftable:hover{transform:translateY(-2px);box-shadow:0 .5rem 1rem rgba(0,0,0,.08)}
-    .req-asterisk::after{content:" *";color:#dc3545;font-weight:600}
-  `;
 
   useEffect(() => {
     const fetchTipos = async () => {
       try {
         setLoadingTipos(true);
-        const res = await Axios.get("http://localhost:3000/api/tiposEquipos", { withCredentials: true });
+        const res = await Axios.get("http://localhost:3001/api/tiposEquipos", { withCredentials: true });
         setTipos(res.data || []);
         setTiposErr(null);
       } catch (e) {
@@ -49,7 +44,7 @@ export default function CrearEquipo() {
       Object.entries(raw).map(([k, v]) => [k, typeof v === "string" ? v.trim() : v])
     );
     try {
-      await Axios.post("http://localhost:3000/api/equipos", data, { withCredentials: true });
+      await Axios.post("http://localhost:3001/api/equipos", data, { withCredentials: true });
       reset();
       setGlobalOk("Equipo creado correctamente.");
       setTimeout(() => navigate("/ConsultarEquipo"), 600);
@@ -67,7 +62,6 @@ export default function CrearEquipo() {
 
   return (
     <div className="min-vh-100 d-flex flex-column">
-      <style>{styles}</style>
       <NavBar />
 
       <div className="container flex-grow-1 py-4">
